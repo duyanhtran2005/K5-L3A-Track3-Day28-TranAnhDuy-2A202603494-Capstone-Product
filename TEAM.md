@@ -1,20 +1,19 @@
-# Thành viên và phân công · Day 28 Track 3
+# Thông tin bài làm cá nhân · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+Trần Anh Duy, MSHV 2A202603494, lớp L3A. Mã slice trong `TEAM.txt` là `2A202603494`.
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Trần Anh Duy | 202603494 | P5 (kiêm P1–P4) | Thực hiện CP0–CP6 và trình bày demo |
 
-| Mã | Vai | Dẫn chặng | Việc chính |
-| --- | --- | --- | --- |
-| P1 | Trưởng hợp đồng | CP1 (15–55′) | `starter/contracts.py`; mỗi ranh giới có ca đúng, thiếu, độc |
-| P2 | Trưởng đo | CP2, CP4 so cặp | `starter/full_chain.py`, `starter/compare.py`; mọi số có k, n, CI |
-| P3 | Trưởng quy lỗi | CP3 (90–125′) | `starter/attribution.py`; bảng nhãn trước/sau, lý do chọn chỗ sửa |
-| P4 | Trưởng sửa sản phẩm | CP4 (125–170′) | `product/*.py`; mỗi lỗi một commit, chạy lại `all` sau mỗi lỗi |
-| P5 | Trưởng hồ sơ và demo, điều phối | CP0, CP5, CP6 | `starter/readiness.py`, `READINESS.md`, `DEMO_SCRIPT.md`; giữ giờ và tag |
+Cột MSHV dùng phần số để khớp với tên tệp `submission/INDIVIDUAL/202603494.md` theo định dạng của lab.
 
-Nhóm 4 người: P2 kiêm P5. Nhóm 3 người: P1 kiêm P3, P2 kiêm P5. Ở CP4, cả nhóm cùng đọc bảng quy lỗi; P4 sửa, một người khác đọc lại diff trước khi commit.
-
-Điền tệp này trước phút 15. Cột MSHV chỉ ghi chữ số: `submit-check` dùng nó để tìm `submission/INDIVIDUAL/<MSHV>.md` của từng người, và chữ số cuối chọn lát cắt phân tích cá nhân.
+| Chặng | Phần việc |
+| --- | --- |
+| CP0 | Khởi tạo slice, lưu manifest và ghi dự đoán |
+| CP1 | Kiểm hợp đồng ở năm ranh giới |
+| CP2 | Đo bản v0 và bản sau sửa trên cùng manifest |
+| CP3 | Quy lỗi về phần hỏng đầu tiên và chọn thứ tự sửa |
+| CP4 | Sửa B1–B5, kiểm các ca biên và so có cặp |
+| CP5 | Kiểm cổng sẵn sàng và lập kế hoạch rollback |
+| CP6 | Tổng hợp hồ sơ, phân tích cá nhân và trình bày demo |
