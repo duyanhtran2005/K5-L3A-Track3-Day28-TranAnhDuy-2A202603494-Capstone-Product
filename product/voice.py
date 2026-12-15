@@ -5,35 +5,35 @@ import re
 
 WORD2DIGIT = {"không": "0", "linh": "0", "một": "1", "mốt": "1", "hai": "2", "ba": "3", "bốn": "4",
               "tư": "4", "năm": "5", "lăm": "5", "sáu": "6", "bảy": "7", "bẩy": "7", "tám": "8", "chín": "9"}
-FILLERS = {"à", "ừ", "ờ", "thì", "là", "số", "không"}   # từ đệm hay gặp: "à", "thì", "không"...
-_WRITTEN = re.compile(r"\b(dh)[\s\-]?(\d{3})\b", re.I)
+FILLERS = {"à", "ừ", "ờ", "thì", "là", "số"}
+_ORDER_START = re.compile(r"\b(?:dh[\s-]?([0-9]{3})\b|đê\s+hát\b)", re.I)
+_SPOKEN_TOKEN = re.compile(r"\s+([^\W_]+)")
+
+
+def _spoken_digits(transcript: str, start: int) -> tuple[str, int]:
+    end = start
+    digits = []
+    while token := _SPOKEN_TOKEN.match(transcript, end):
+        word = token[1].lower()
+        if word in WORD2DIGIT:
+            digits.append(WORD2DIGIT[word])
+        elif word not in FILLERS:
+            break
+        end = token.end()
+        if len(digits) == 3:
+            break
+    return "".join(digits), end
 
 
 def parse(transcript: str) -> dict:
-    """Trả slot theo hợp đồng giong_noi (docs/CONTRACTS.md)."""
+    """Dùng mã đầy đủ cuối cùng và giữ nguyên cụm từ làm bằng chứng."""
     out = {"order_id": None, "confidence": 0.0, "evidence": "", "ask_back": True}
-    m = _WRITTEN.search(transcript)
-    if m:
-        out.update(order_id=f"DH-{m.group(2)}", confidence=0.95, evidence=m.group(0), ask_back=False)
-        return out
-    low = transcript.lower()
-    pos = low.find("đê hát")
-    if pos >= 0:
-        tokens = re.findall(r"[^\s,.!?]+", low[pos + len("đê hát"):])
-        digits: list[str] = []
-        used: list[str] = []
-        for tok in tokens:
-            if tok in FILLERS:                 # bỏ từ đệm
-                used.append(tok)
-                continue
-            if tok in WORD2DIGIT:
-                digits.append(WORD2DIGIT[tok])
-                used.append(tok)
-            else:
-                break
-            if len(digits) == 3:
-                break
-        if digits:
-            span = transcript[pos:pos + len("đê hát ") + len(" ".join(used))]
-            out.update(order_id="DH-" + "".join(digits), confidence=0.8, evidence=span, ask_back=False)
+    for match in _ORDER_START.finditer(transcript):
+        digits, end, confidence = match[1], match.end(), 0.95
+        if digits is None:
+            digits, end = _spoken_digits(transcript, end)
+            confidence = 0.8
+        if len(digits) == 3:
+            out.update(order_id=f"DH-{digits}", confidence=confidence,
+                       evidence=transcript[match.start():end], ask_back=False)
     return out
